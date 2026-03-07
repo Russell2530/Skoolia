@@ -1,49 +1,27 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@yield('title', 'Skoolia')</title>
-
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        navy:  { DEFAULT: '#1B2F6E', dark: '#111E4A', deeper: '#0A1230' },
-                        sky:   { skoolia: '#4DB8E8', light: '#7DCFF5' },
-                        lime:  { skoolia: '#7ED321', light: '#A8E84A', dark: '#5EAA15' },
-                    },
-                    fontFamily: {
-                        sora: ['Sora', 'sans-serif'],
-                        dm:   ['DM Sans', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'DM Sans', sans-serif; }
-        .font-sora { font-family: 'Sora', sans-serif; }
-        .dot-grid {
-            background-image: radial-gradient(circle at 2px 2px, rgba(77,184,232,0.12) 1px, transparent 0);
-            background-size: 36px 36px;
+        :root{
+            --teal:#0D9488;--teal-lt:#2DD4BF;--teal-bg:rgba(13,148,136,0.08);--teal-bd:rgba(13,148,136,0.2);
+            --border:#E8ECF0;--sub:#64748B;--muted:#94A3B8;--text:#1E293B;
         }
-        .blob { border-radius: 50%; filter: blur(80px); opacity: 0.18; pointer-events: none; }
-        .input-field {
-            @apply w-full bg-white/[0.06] border border-white/10 rounded-xl px-4 py-3 text-white text-sm
-                   placeholder-white/30 outline-none transition-all;
-        }
-        .input-field:focus { border-color: #4DB8E8; box-shadow: 0 0 0 3px rgba(77,184,232,0.12); }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:#F8FAFB;color:var(--text);min-height:100vh;display:flex;overflow-x:hidden}
+        h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif}
+        .input-field{width:100%;background:#fff;border:1px solid var(--border);border-radius:9px;padding:11px 14px;color:var(--text);font-size:.875rem;outline:none;transition:all .18s;font-family:'DM Sans',sans-serif}
+        .input-field:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,0.1)}
+        .input-field::placeholder{color:var(--muted)}
     </style>
     @stack('styles')
 </head>
-<body class="bg-navy-dark text-white min-h-screen flex overflow-x-hidden">
-
+<body>
     @yield('content')
-
     @stack('scripts')
 </body>
 </html>

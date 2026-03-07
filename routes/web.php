@@ -8,9 +8,11 @@ use App\Http\Controllers\Admin\TugasController as AdminTugas;
 use App\Http\Controllers\Guru\DashboardController as GuruDashboard;
 use App\Http\Controllers\Guru\JadwalController as GuruJadwal;
 use App\Http\Controllers\Guru\TugasController as GuruTugas;
+use App\Http\Controllers\Guru\PengumumanController as GuruPengumuman;
 use App\Http\Controllers\Siswa\DashboardController as SiswaDashboard;
 use App\Http\Controllers\Siswa\JadwalController as SiswaJadwal;
 use App\Http\Controllers\Siswa\TugasController as SiswaTugas;
+use App\Http\Controllers\Siswa\PengumumanController as SiswaPengumuman;
 use App\Http\Controllers\ContactController;
 
 Route::get('/', fn() => view('welcome'))->name('home');
@@ -39,6 +41,7 @@ Route::middleware(['auth','role:guru'])->prefix('guru')->name('guru.')->group(fu
     Route::resource('tugas', GuruTugas::class)->except(['show']);
     Route::get('tugas/{tuga}/pengumpulan',          [GuruTugas::class,'pengumpulan'])->name('tugas.pengumpulan');
     Route::patch('pengumpulan/{pengumpulan}/nilai', [GuruTugas::class,'beriNilai'])->name('tugas.nilai');
+    Route::resource('pengumuman', GuruPengumuman::class)->except(['show']);
 });
 
 // ===== SISWA =====
@@ -48,4 +51,5 @@ Route::middleware(['auth','role:siswa'])->prefix('siswa')->name('siswa.')->group
     Route::get('tugas',                    [SiswaTugas::class,'index'])->name('tugas.index');
     Route::get('tugas/{tuga}',             [SiswaTugas::class,'show'])->name('tugas.show');
     Route::post('tugas/{tuga}/kumpulkan',  [SiswaTugas::class,'kumpulkan'])->name('tugas.kumpulkan');
+    Route::get('pengumuman',               [SiswaPengumuman::class,'index'])->name('pengumuman.index');
 });
